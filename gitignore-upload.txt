@@ -1,0 +1,27 @@
+# Compilation Android
+build/
+.gradle/
+local.properties
+*.iml
+.idea/
+captures/
+
+# Clés de signature et secrets — NE JAMAIS PUBLIER
+*.jks
+*.keystore
+*.idsig
+keystore.properties
+signing/
+.env
+*.env
+
+# Données personnelles / sauvegardes exportées
+*.json.bak
+r7-export*.json
+sauvegarde*.json
+avatar.jpg
+
+# Système
+.DS_Store
+Thumbs.db
+__pycache__/

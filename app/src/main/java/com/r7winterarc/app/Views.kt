@@ -147,7 +147,7 @@ class CheckView(context: Context, var checked: Boolean, private val accent: Int,
  * home, plan (calendrier), tasks (coche cerclée), bilan (barres), gear (engrenage),
  * spark (étincelle coach), eye / eyeOff, pencil, fingerprint, face, plus, dots (⋮), moon.
  */
-/** v2.9 : tint explicite, sinon le Paint gardait son noir par défaut (icônes navigation noires sur capture sur appareil). */
+/** v2.9 : tint explicite, sinon le Paint gardait son noir par défaut (icônes navigation noires sur capture S26). */
 class IconView(context: Context, private val kind: String, private val tint: Int) : View(context) {
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)

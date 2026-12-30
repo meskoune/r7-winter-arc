@@ -190,8 +190,10 @@ class MainActivity : Activity() {
      */
 
     /**
-     * v2.9 : marges système sur TOUS les écrans. targetSdk 35 = edge-to-edge
-     * forcé sur Android 15+ (capture sur appareil : titre coupé sous l'heure).
+     * v2.9 : marges système sur TOUS les écrans. targetSdk 35+ = edge-to-edge
+     * forcé sur Android 15+ (capture S26 : titre coupé sous l'heure) ;
+     * v2.14 targetSdk 36 : même traitement, plus le clavier (IME) en bas
+     * pour qu'il ne couvre ni le champ mot de passe ni la navigation.
      * Padding racine = padding d'origine + insets barres système/encoche,
      * donc aucun double padding et aucun contenu sous les gestes en bas.
      */
@@ -203,8 +205,9 @@ class MainActivity : Activity() {
                 if (Build.VERSION.SDK_INT >= 30) {
                     val bars = insets.getInsets(
                         WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+                    val imeBottom = insets.getInsets(WindowInsets.Type.ime()).bottom
                     v.setPadding(baseL + bars.left, baseT + bars.top,
-                        baseR + bars.right, baseB + bars.bottom)
+                        baseR + bars.right, baseB + maxOf(bars.bottom, imeBottom))
                 } else {
                     @Suppress("DEPRECATION")
                     v.setPadding(baseL + insets.systemWindowInsetLeft,

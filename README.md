@@ -6,6 +6,17 @@ R7 Winter Arc est une application Android de discipline et de productivité, sim
 
 ![Écran Aujourd'hui](screenshots/01-aujourdhui.png)
 
+## Nouveautés v2.14
+
+- **Android 16 / API 36** : `compileSdk` et `targetSdk` passés à 36.
+- **Clavier (IME)** : l'écran tient compte de la hauteur du clavier, pour
+  qu'il ne couvre ni le champ mot de passe ni la navigation du bas
+  (affichage bord à bord déjà géré depuis la v2.9).
+- Aucune permission ajoutée (toujours 3 : notifications, redémarrage,
+  biométrie), aucune fonction retirée.
+- Mise à jour par-dessus la v2.13 : même certificat de signature, tes
+  données sont conservées (ne désinstalle pas, n'efface pas les données).
+
 ## Le principe
 
 - **7 habitudes** choisies dans une liste de routines proposées (discipline, santé, travail, lecture…) **ou décidées librement par toi** (1 à 7 habitudes personnelles, modifiables à tout moment).
@@ -44,16 +55,16 @@ Données de démonstration fictives. L'interface a continué d'évoluer depuis c
 
 ## Installer l'APK
 
-1. Télécharge [`apk/R7-Winter-Arc-v2.13.apk`](apk/R7-Winter-Arc-v2.13.apk) sur ton téléphone Android (Android 8.0 ou plus récent).
+1. Télécharge [`apk/R7-Winter-Arc-v2.14.apk`](apk/R7-Winter-Arc-v2.14.apk) sur ton téléphone Android (Android 8.0 ou plus récent).
 2. Ouvre le fichier et accepte l'installation. Si Android le demande, autorise l'installation depuis cette source (c'est normal pour un APK installé hors Play Store).
 3. Au premier lancement : choisis ta langue, crée ton mot de passe, choisis ta routine (liste ou habitudes personnelles), tes horaires et ta date de début.
 
 Guide complet pas à pas : [GUIDE-INSTALLATION.md](GUIDE-INSTALLATION.md)
 
-Empreinte SHA-256 de l'APK v2.13 :
+Empreinte SHA-256 de l'APK v2.14 :
 
 ```
-d8598713e7f27c0cd3ddf5ca9443bf005a6efb823a7836aeac8da7eb85f8e4cb
+226bc6f74b3780d805e9d9d50ea16a1c3e3339579b736f410e19ba068697eeef
 ```
 
 ## Confidentialité : 100 % local
@@ -67,7 +78,7 @@ d8598713e7f27c0cd3ddf5ca9443bf005a6efb823a7836aeac8da7eb85f8e4cb
 
 ## Compiler depuis les sources
 
-Code source Android natif en **Kotlin** (Views, aucune dépendance AndroidX), package `com.r7winterarc.app`, version 2.13 (versionCode 23), minSdk 26, targetSdk 35.
+Code source Android natif en **Kotlin** (Views, aucune dépendance AndroidX), package `com.r7winterarc.app`, version 2.14 (versionCode 24), minSdk 26, targetSdk 36.
 
 Le script [`manual-build.py`](manual-build.py) compile sans Gradle, avec le SDK Android et un compilateur Kotlin. Il se configure par variables d'environnement (aucun chemin personnel, aucun secret dans le dépôt) :
 
@@ -106,7 +117,7 @@ Tests de logique et de sécurité (JVM, sans émulateur) : dossier [`tests/`](te
 app/            code source Android (Kotlin)
 tests/          tests JVM (logique + sécurité)
 screenshots/    captures de démonstration (données fictives)
-apk/            APK prêt à installer (v2.13)
+apk/            APK prêt à installer (v2.14)
 manual-build.py compilation sans Gradle (configuration par variables d'environnement)
 README.md       ce fichier
 GUIDE-INSTALLATION.md  guide d'installation pas à pas

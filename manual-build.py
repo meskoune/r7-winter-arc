@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Build manuel R7 Winter Arc 2.13 (Kotlin natif, aucune dependance AndroidX).
+"""Build manuel R7 Winter Arc 2.14 (Kotlin natif, aucune dependance AndroidX).
 
 Sans Gradle : aapt2 + compilateur Kotlin + d8 + zipalign (+ apksigner si une
 cle est fournie). Aucun chemin personnel et aucun secret dans ce script :
 tout se configure par variables d'environnement.
 
 Variables requises :
-  ANDROID_HOME          SDK Android (build-tools 35.0.0, platform android-35)
+  ANDROID_HOME          SDK Android (build-tools 36.0.0, platform android-36)
   JAVA_HOME             JDK 17
   KOTLIN_HOME           dossier Kotlin (lib/kotlin-compiler.jar + lib/kotlin-stdlib.jar)
                         ou, a la place : KOTLIN_COMPILER_JAR et KOTLIN_STDLIB_JAR
@@ -24,9 +24,9 @@ ANDROID_HOME = os.environ.get('ANDROID_HOME') or os.environ.get('ANDROID_SDK_ROO
 JAVA_HOME = os.environ.get('JAVA_HOME')
 if not ANDROID_HOME or not JAVA_HOME:
     sys.exit('Definir ANDROID_HOME (SDK Android) et JAVA_HOME (JDK 17).')
-BT = os.path.join(ANDROID_HOME, 'build-tools', '35.0.0')
+BT = os.path.join(ANDROID_HOME, 'build-tools', '36.0.0')
 JAVA = os.path.join(JAVA_HOME, 'bin', 'java')
-ANDROID_JAR = os.path.join(ANDROID_HOME, 'platforms', 'android-35', 'android.jar')
+ANDROID_JAR = os.path.join(ANDROID_HOME, 'platforms', 'android-36', 'android.jar')
 
 KOTLIN_HOME = os.environ.get('KOTLIN_HOME')
 compiler = os.environ.get('KOTLIN_COMPILER_JAR') or (
@@ -37,7 +37,7 @@ if not compiler or not stdlib or not os.path.isfile(compiler) or not os.path.isf
     sys.exit('Definir KOTLIN_HOME, ou KOTLIN_COMPILER_JAR et KOTLIN_STDLIB_JAR.')
 
 OUT_DIR = os.path.join(ROOT, 'build')
-OUT = os.path.join(OUT_DIR, 'R7-Winter-Arc-v2.13.apk')
+OUT = os.path.join(OUT_DIR, 'R7-Winter-Arc-v2.14.apk')
 W = os.path.join(OUT_DIR, 'work')
 shutil.rmtree(W, ignore_errors=True)
 os.makedirs(os.path.join(W, 'flat')); os.makedirs(os.path.join(W, 'classes'))
@@ -60,8 +60,8 @@ run([os.path.join(BT, 'aapt2'), 'compile', '--dir',
 run([os.path.join(BT, 'aapt2'), 'link', '-o', os.path.join(W, 'unsigned.apk'),
      '-I', ANDROID_JAR,
      '--manifest', os.path.join(ROOT, 'app/src/main/AndroidManifest.xml'),
-     '--min-sdk-version', '26', '--target-sdk-version', '35',
-     '--version-code', '23', '--version-name', '2.13',
+     '--min-sdk-version', '26', '--target-sdk-version', '36',
+     '--version-code', '24', '--version-name', '2.14',
      os.path.join(W, 'flat/res.zip')])
 
 # compile Kotlin

@@ -10,6 +10,7 @@ captures/
 *.jks
 *.keystore
 *.idsig
+*.aab
 keystore.properties
 signing/
 .env

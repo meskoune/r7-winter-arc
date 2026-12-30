@@ -1,4 +1,4 @@
-# Guide d'installation — R7 Winter Arc v2.13
+# Guide d'installation — R7 Winter Arc v2.14
 
 Application Android de discipline : 7 habitudes pendant 49 jours (7 semaines),
 avec tâches, sommeil, objectifs en étapes et bilan mensuel. 100 % locale,
@@ -6,7 +6,7 @@ sans compte et sans connexion.
 
 ## 1. Installer
 
-1. Télécharge le fichier `R7-Winter-Arc-v2.13.apk` (dossier `apk/` du dépôt)
+1. Télécharge le fichier `R7-Winter-Arc-v2.14.apk` (dossier `apk/` du dépôt)
    sur ton téléphone Android (Android 8.0 ou plus récent).
 2. Ouvre le fichier téléchargé et appuie sur **Installer**.
 3. Si Android demande l'autorisation d'installer depuis cette source,
@@ -76,6 +76,21 @@ transfert se fait par ce fichier JSON, quand tu le décides.
 
 L'app propose le **mode continuité** : tu continues mois après mois avec tes
 habitudes, sans repartir de zéro.
+
+## 7. Mettre à jour depuis la v2.13
+
+Installe `R7-Winter-Arc-v2.14.apk` **par-dessus** l'ancienne version,
+sans désinstaller et sans effacer les données : même certificat de
+signature, ton profil, tes habitudes et ton historique sont conservés.
+La v2.14 cible Android 16 (API 36) et corrige l'affichage quand le
+clavier est ouvert. Vérifie ensuite que la version affichée dans les
+réglages est bien **2.14**.
+
+Empreinte SHA-256 de l'APK v2.14 :
+
+```
+226bc6f74b3780d805e9d9d50ea16a1c3e3339579b736f410e19ba068697eeef
+```
 
 ## Confidentialité en résumé
 

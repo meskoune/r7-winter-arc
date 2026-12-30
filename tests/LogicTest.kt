@@ -112,7 +112,7 @@ fun main() {
     check("aucune valeur EN vide", I18n.keys("en").all { I18n.t("en", it).isNotBlank() })
     check("aucune valeur FR/AR vide", I18n.keys("fr").all { I18n.t("fr", it).isNotBlank() && I18n.t("ar", it).isNotBlank() })
     check("EN today/unlock", I18n.t("en","today")=="Today" && I18n.t("en","unlock")=="Unlock")
-    check("EN version 2.13", I18n.t("en","versionShort")=="v2.13" && I18n.t("fr","versionShort")=="v2.13")
+    check("EN version 2.14", I18n.t("en","versionShort")=="v2.14" && I18n.t("fr","versionShort")=="v2.14")
     check("noms langues", I18n.languageName("en")=="English" && I18n.languageName("fr")=="Français" && I18n.languageName("ar")=="العربية")
     check("thèmes EN 4", I18n.themeNames("en").size==4 && I18n.themeNames("en")[2].contains("Productivity"))
     check("dispositions EN 4", I18n.layoutNames("en").size==4 && I18n.layoutNames("en")[0].contains("Ring"))
